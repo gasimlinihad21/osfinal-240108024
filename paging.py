@@ -1,6 +1,3 @@
-# paging.py - page replacement simulator (Part C2)
-# usage: python paging.py [params.txt] [-v]
-#   -v  print the frames after every step (to compare with the paper)
 import sys
 import random
 from common import header, read_params
@@ -13,13 +10,13 @@ def step_line(i, page, frames, fault, extra=""):
 
 def fifo(ref, nf, verbose=False):
     frames = [None] * nf
-    nxt = 0                              # frame that was loaded longest ago
+    nxt = 0
     faults = 0
     for i, page in enumerate(ref):
         fault = page not in frames
         if fault:
             faults += 1
-            frames[nxt] = page           # empty frames are also filled 0,1,2...
+            frames[nxt] = page
             nxt = (nxt + 1) % nf
         if verbose:
             step_line(i, page, frames, fault)
@@ -28,7 +25,7 @@ def fifo(ref, nf, verbose=False):
 
 def lru(ref, nf, verbose=False):
     frames = [None] * nf
-    last = {}                            # page -> last time used
+    last = {}
     faults = 0
     for i, page in enumerate(ref):
         fault = page not in frames
@@ -47,7 +44,7 @@ def lru(ref, nf, verbose=False):
 
 def opt(ref, nf, verbose=False):
     frames = [None] * nf
-    loaded = [0] * nf                    # time the page in each frame was loaded
+    loaded = [0] * nf
     faults = 0
     for i, page in enumerate(ref):
         fault = page not in frames
@@ -59,7 +56,7 @@ def opt(ref, nf, verbose=False):
                 def key(f):
                     rest = ref[i+1:]
                     nxt = rest.index(frames[f]) if frames[f] in rest else len(ref)
-                    # farthest next use first; if never used: earliest loaded
+
                     return (-nxt, loaded[f])
                 k = min(range(nf), key=key)
             frames[k] = page
@@ -77,11 +74,11 @@ def clock(ref, nf, verbose=False):
     for i, page in enumerate(ref):
         fault = page not in frames
         if not fault:
-            r[frames.index(page)] = 1    # hit: only R = 1, hand stays
+            r[frames.index(page)] = 1
         else:
             faults += 1
             while frames[hand] is not None and r[hand] == 1:
-                r[hand] = 0              # second chance
+                r[hand] = 0
                 hand = (hand + 1) % nf
             frames[hand] = page
             r[hand] = 1
@@ -95,7 +92,6 @@ ALGS = [("FIFO", fifo), ("LRU", lru), ("OPT", opt), ("CLOCK", clock)]
 
 
 def belady_search():
-    """Find a string of length 12 where FIFO has more faults with 4 frames than with 3."""
     rnd = random.Random(240108024)
     tries = 0
     while True:

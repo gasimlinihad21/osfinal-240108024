@@ -1,4 +1,3 @@
-# common.py - shared helpers: header line and reading params.txt
 import socket
 import datetime
 
@@ -9,7 +8,6 @@ def header(sid):
 
 
 def read_params(path="params.txt"):
-    """Read the output of params.py back into a dict."""
     p = {"jobs": []}
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()

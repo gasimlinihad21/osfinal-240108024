@@ -1,8 +1,3 @@
-# touch.py - first-touch experiment (Part C3)
-# usage: python touch.py [page_size_bytes]
-# Reserves S/2 MB of anonymous memory with mmap and writes one byte
-# into every page, twice. Waits for Enter before and between passes,
-# so the page faults can be read in Task Manager / ps.
 import sys
 import mmap
 import time
@@ -15,7 +10,7 @@ size = p["S"] // 2 * 1024 * 1024
 pages = size // page
 print(f"S/2 = {size // (1024*1024)} MB, page size = {page} B, pages = {pages}")
 
-mem = mmap.mmap(-1, size)            # anonymous memory, not a file
+mem = mmap.mmap(-1, size)
 input("Memory reserved. Record faults/memory now, then press Enter...")
 
 for n in (1, 2):

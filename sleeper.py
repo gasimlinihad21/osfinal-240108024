@@ -1,4 +1,3 @@
-# sleeper.py - sleeps 10 ms a thousand times (Part B3, context switch comparison)
 import time
 from common import header
 

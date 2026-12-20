@@ -1,12 +1,9 @@
-# burn.py - pure CPU work for Part B3
-# usage: python burn.py            -> runs N loop steps and prints the time
-#        python burn.py calibrate  -> prints an N that takes about 15 s alone
 import sys
 import time
 from common import header
 
 SID = "240108024"
-N = 300_000_000          # change after "calibrate" so one copy takes ~15 s
+N = 300_000_000
 
 
 def work(n):

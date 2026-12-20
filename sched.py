@@ -1,28 +1,24 @@
-# sched.py - CPU scheduling simulator (Part B)
-# usage: python sched.py [params.txt]
-# Runs FCFS, SJF, RR and the variant algorithm V from params.txt.
 import sys
 from fractions import Fraction
 from common import header, read_params
 
 
 def num(job):
-    return int(job[0][1:])          # "P3" -> 3
+    return int(job[0][1:])
 
 
 def tie(job):
-    return (job[1], num(job))       # earlier arrival, then smaller number
+    return (job[1], num(job))
 
 
 def nonpreemptive(jobs, pick):
-    """Generic non-preemptive scheduler. pick(ready, t) returns the job to run."""
     t = 0
     left = list(jobs)
     gantt = []
     while left:
         ready = [j for j in left if j[1] <= t]
         if not ready:
-            t = min(j[1] for j in left)      # CPU idle until next arrival
+            t = min(j[1] for j in left)
             continue
         j = pick(ready, t)
         gantt.append((j[0], t, t + j[2]))
@@ -45,14 +41,12 @@ def prio_np(jobs):
 
 def hrrn(jobs):
     def pick(ready, t):
-        # highest ratio first; Fraction keeps the comparison exact
+
         return min(ready, key=lambda j: (-Fraction(t - j[1] + j[2], j[2]),) + tie(j))
     return nonpreemptive(jobs, pick)
 
 
 def preemptive(jobs, value):
-    """Decide again every time unit. value(job, remaining) - smaller is better.
-    The running job keeps the CPU if another job is exactly as good."""
     rem = {j[0]: j[2] for j in jobs}
     t = 0
     running = None
@@ -70,7 +64,7 @@ def preemptive(jobs, value):
         running = best
         rem[best[0]] -= 1
         if gantt and gantt[-1][0] == best[0] and gantt[-1][2] == t:
-            gantt[-1] = (best[0], gantt[-1][1], t + 1)   # extend the same block
+            gantt[-1] = (best[0], gantt[-1][1], t + 1)
         else:
             gantt.append((best[0], t, t + 1))
         t += 1
@@ -90,7 +84,7 @@ def rr(jobs, q):
     rem = {j[0]: j[2] for j in jobs}
     queue = []
     t = 0
-    i = 0                       # index of next job to arrive
+    i = 0
     gantt = []
 
     def arrivals(upto):
@@ -102,16 +96,16 @@ def rr(jobs, q):
     while i < len(order) or queue:
         arrivals(t)
         if not queue:
-            t = order[i][1]          # idle until next arrival
+            t = order[i][1]
             continue
         j = queue.pop(0)
         run = min(q, rem[j[0]])
         gantt.append((j[0], t, t + run))
         t += run
         rem[j[0]] -= run
-        arrivals(t)                  # new arrivals go first ...
+        arrivals(t)
         if rem[j[0]] > 0:
-            queue.append(j)          # ... then the job that used its quantum
+            queue.append(j)
     return gantt
 
 
