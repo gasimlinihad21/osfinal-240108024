@@ -4,4 +4,6 @@ The following table summarizes how AI tools were used during the project. AI ass
 
 | Date | Tool | What I asked | What I did with the answer |
 |---|---|---|---|
-| 2026-12-18 | Claude | Help with project initialization, personal parameters, CPU scheduling and paging implementation. | Reviewed the project structure, checked the  scripts and ran the programs with my own parameters. |
+| 2026-12-18 | Claude | Help with project initialization, personal parameters, CPU scheduling and paging implementation. | Reviewed the project structure, checked the  scripts and ran the programs with  parameters. |
+| 2026-12-20 | Claude | Review and simplify the existing scripts, improve code readability and remove unnecessary comments. | Applied cleanup changes and checked that the scripts still produced the expected results. |
+
