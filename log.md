@@ -11,3 +11,9 @@
 - Did: cleaned up the code in sched.py, paging.py, params.py and the helper scripts.
 - Problem: Some parts of the code were repeated across algorithms, making it harder to maintain. I had to reorganize the logic without changing the results.
 - Learned: How different page replacement algorithms make their decisions and why following the exact rules, especially tie-breaking, is important.
+
+## Day 3 - 2026-12-21
+- Time: TODO (commit at 20:40)
+- Did: added race.py, with and without a lock.
+- Problem: The race condition was not always easy to reproduce because thread execution order changes between runs.
+- Learned: How race conditions happen when multiple threads access shared data and how threading.Lock() protects critical sections.
