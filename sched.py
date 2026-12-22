@@ -137,6 +137,8 @@ def show(alg, jobs, gantt):
 
 def main():
     p = read_params(sys.argv[1] if len(sys.argv) > 1 else "params.txt")
+    if len(sys.argv) > 2:
+        p["Q"] = int(sys.argv[2])
     header(p["sid"])
     jobs = p["jobs"]
     variants = {1: ("SRTF", srtf), 2: ("PRIO-P", prio_p),
