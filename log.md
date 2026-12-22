@@ -17,3 +17,11 @@
 - Did: added race.py, with and without a lock.
 - Problem: The race condition was not always easy to reproduce because thread execution order changes between runs.
 - Learned: How race conditions happen when multiple threads access shared data and how threading.Lock() protects critical sections.
+
+## Day 4 - 2026-12-22
+- Time: TODO (commits from 18:59 to 21:48)
+- Did: added buffer.py, disk.py, philo.py and fileio.py. sched.py can now take the quantum from the command line.
+- Problem: Managing synchronization between producers and consumers required careful ordering of semaphore and lock operations. I also had to make sure that all produced items were consumed exactly once.
+- Learned: How semaphores and locks coordinate threads, how deadlocks can occur in dining philosophers, and how disk scheduling algorithms calculate head movement.
+
+
