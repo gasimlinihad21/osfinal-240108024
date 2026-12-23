@@ -29,4 +29,5 @@
 - Did: ran the measurements and took screenshots, filled in machine.md, did b1 and c1 on paper, wrote the late predictions, worked on the report. Fixed the missing output in philo.py, extended run_all.py and wrote race_demo.py.
 - Problem: One run of run_all.py was much slower than normal (burn.py took 45.72 s instead of about 12 s). I ran it again and got 12.07 s. I did not find the exact reason.
 - Learned: `counter += 1` lost no updates in my Python, but `counter += one()` lost about 266,000 of 600,000, because a thread switch can happen at the function call.
+NOTE: The log and AI-use entries for 18–23 Dec were committed on 23 Dec after 16:50, with earlier dates set on the commits
 
