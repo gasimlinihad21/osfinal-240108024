@@ -1,0 +1,19 @@
+ID=240108024 HOST=machine TIME=2026-12-23 17:44:32
+threads=3 N=200000 expected=600000 switchinterval=1e-06
+run 1 no lock: counter=600000 lost=0 time=0.014 s
+run 2 no lock: counter=600000 lost=0 time=0.014 s
+run 3 no lock: counter=600000 lost=0 time=0.013 s
+run 4 no lock: counter=600000 lost=0 time=0.014 s
+run 5 no lock: counter=600000 lost=0 time=0.014 s
+run 1 lock:    counter=600000 lost=0 time=0.032 s
+run 2 lock:    counter=600000 lost=0 time=0.032 s
+run 3 lock:    counter=600000 lost=0 time=0.032 s
+run 4 lock:    counter=600000 lost=0 time=0.032 s
+run 5 lock:    counter=600000 lost=0 time=0.032 s
+avg no lock 0.014 s, avg lock 0.032 s, lock is 2.30x slower
+ID=240108024 HOST=machine TIME=2026-12-23 17:44:36
+run 1: counter=325023 lost=274977
+run 2: counter=340855 lost=259145
+run 3: counter=336752 lost=263248
+run 4: counter=344243 lost=255757
+run 5: counter=321595 lost=278405
