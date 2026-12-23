@@ -37,9 +37,10 @@ B3. Real scheduler
 
 | Copies | Normal priority time | Low priority time |
 |---|---|---|
-| = logical processors | | - |
-| 2x logical processors | | - |
-| 4x logical processors (half low) | | |
+| 1 (baseline) | 12.15 s | - |
+| 32 (= logical processors) | avg 67.9 s (64.38 - 71.10) | - |
+| 64 (2x) | avg 192.6 s (179.35 - 198.18) | - |
+| 128 (4x, half low) | avg 199.7 s (162.31 - 220.65) | avg 383.0 s (282.08 - 491.76) |
 
 | Program | Context switches |
 |---|---|
@@ -74,9 +75,9 @@ C3. First touch (S/2 = 96 MB)
 
 | Run | Pass 1 time | Pass 2 time | Faults before | Faults after pass 1 | Faults after pass 2 | Memory used |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | not noted | not noted | 3518 | 28146 (+24628) | 28147 (+1) | 13.1 / 109.2 / 109.1 MB |
+| 2 | 0.020 s | 0.001 s | 3504 | 28132 (+24628) | 28152 (+20) | 13.2 / 109.1 / 109.1 MB |
+| 3 | 0.019 s | 0.002 s | 3549 | 28177 (+24628) | 28178 (+1) | 13.3 / 109.3 / 109.3 MB |
 
 Q6.
 
