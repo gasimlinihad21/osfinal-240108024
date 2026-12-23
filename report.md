@@ -42,10 +42,10 @@ B3. Real scheduler
 | 64 (2x) | avg 192.6 s (179.35 - 198.18) | - |
 | 128 (4x, half low) | avg 199.7 s (162.31 - 220.65) | avg 383.0 s (282.08 - 491.76) |
 
-| Program | Context switches |
+| Program | Context switches (after about 8 s) |
 |---|---|
-| burn.py | |
-| sleeper.py | |
+| burn.py | 9590 |
+| sleeper.py | 904 |
 
 Q3.
 
@@ -91,17 +91,30 @@ D1. Race (3 threads x 200,000)
 
 | Run | Without lock | With lock |
 |---|---|---|
-| 1-5 | | |
+| 1 | lost 0, 0.014 s | lost 0, 0.027 s |
+| 2 | lost 0, 0.013 s | lost 0, 0.027 s |
+| 3 | lost 0, 0.013 s | lost 0, 0.027 s |
+| 4 | lost 0, 0.013 s | lost 0, 0.028 s |
+| 5 | lost 0, 0.012 s | lost 0, 0.029 s |
+| Average | 0.013 s | 0.027 s (2.16x slower) |
 
 D2. Bounded buffer (3 producers, 3 consumers, K = 3400, expected sum 5781700)
 
 | Slots | Time |
 |---|---|
-| 1 | |
-| 5 | |
-| 50 | |
+| 1 | 0.048 s |
+| 5 | 0.018 s |
+| 50 | 0.005 s |
 
-D3. Dining philosophers: wait-for graph, times each philosopher ate.
+D3. Dining philosophers
+
+Version 1: DEADLOCK, every philosopher held one fork and nobody ate (photos/d3_deadlock.png).
+
+Version 2: no deadlock in 30 s (photos/d3_fixed.png).
+
+| P0 | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|
+| 74 | 149 | 149 | 149 | 74 |
 
 Q9.
 
@@ -124,15 +137,15 @@ E2. File I/O (192 MB, median of 3)
 
 | Test | MB/s |
 |---|---|
-| write 4 KB, no fsync | |
-| write 64 KB, no fsync | |
-| write 1 MB, no fsync | |
-| write 4 KB, fsync at end | |
-| write 64 KB, fsync at end | |
-| write 1 MB, fsync at end | |
-| write 2 MB, 4 KB, fsync every block | |
-| first read | |
-| second read | |
+| write 4 KB, no fsync | 1196.7 |
+| write 64 KB, no fsync | 3444.9 |
+| write 1 MB, no fsync | 4001.4 |
+| write 4 KB, fsync at end | 588.7 |
+| write 64 KB, fsync at end | 549.9 |
+| write 1 MB, fsync at end | 712.8 |
+| write 2 MB, 4 KB, fsync every block | 8.6 |
+| first read | 943.7 |
+| second read | 1124.6 |
 
 Q12.
 
