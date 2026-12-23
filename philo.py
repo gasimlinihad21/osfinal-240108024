@@ -48,6 +48,7 @@ def watchdog():
             for f in range(N):
                 print(f"  fork {f}: held by P{owner[f]}")
             print("eaten:", eaten)
+            sys.stdout.flush()
             os._exit(0)
 
 
