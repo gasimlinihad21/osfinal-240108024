@@ -24,4 +24,9 @@
 - Problem: Managing synchronization between producers and consumers required careful ordering of semaphore and lock operations. I also had to make sure that all produced items were consumed exactly once.
 - Learned: How semaphores and locks coordinate threads, how deadlocks can occur in dining philosophers, and how disk scheduling algorithms calculate head movement.
 
+## Day 5 - 2026-12-23
+- Time: TODO (first commit at 11:05)
+- Did: ran the measurements and took screenshots, filled in machine.md, did b1 and c1 on paper, wrote the late predictions, worked on the report. Fixed the missing output in philo.py, extended run_all.py and wrote race_demo.py.
+- Problem: One run of run_all.py was much slower than normal (burn.py took 45.72 s instead of about 12 s). I ran it again and got 12.07 s. I did not find the exact reason.
+- Learned: `counter += 1` lost no updates in my Python, but `counter += one()` lost about 266,000 of 600,000, because a thread switch can happen at the function call.
 
